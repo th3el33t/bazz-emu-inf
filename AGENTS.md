@@ -16,10 +16,11 @@ Consequences that decide how you work here:
 - **You cannot test anything on the box.** No `bootc switch`, no `bootc upgrade`, no "check it
   on the host". CI and a local VM (`just build-qcow2` / `just spawn-vm`) are the only feedback
   available, and neither exercises the NVIDIA/Sunshine/streaming paths that matter most.
-- **The image is still built nightly** (`.github/workflows/build.yml`, cron `05 10 * * *` UTC)
-  and published to `ghcr.io/th3el33t/bazz-emu-inf:latest`. That is deliberate — the point is
-  that the image stays current so the box can be re-imaged when it returns, not that anything
-  consumes it today.
+- **The nightly build is paused** (owner, 2026-12-07): `.github/workflows/build.yml` no longer
+  has a `schedule:` trigger, so `ghcr.io/th3el33t/bazz-emu-inf:latest` only moves on a push to
+  `main`, a tag or a manual run. Before re-imaging a returned box, run it by hand
+  (`gh workflow run build.yml --ref main`) so the image is current; restore the cron line
+  (`05 10 * * *`) only if the box is back in daily use.
 - ⚠️ **The install path is a USB rebase, NOT the ISO workflow.** `build-disk.yml` has **never
   completed — here or upstream** (ublue-os/image-template registers it and has never once run
   it); it is unexercised template code. The 2026-09-11 commits fixed five defects that killed

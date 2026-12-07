@@ -4,8 +4,7 @@ on:
   pull_request:
     branches:
       - main
-  schedule:
-    - cron: '05 10 * * *'  # 10:05am UTC everyday
+  # ponytail: nightly schedule paused 2026-12-07 (owner, D60): the box is dead; run by hand before re-imaging.
   push:
     branches:
       - main

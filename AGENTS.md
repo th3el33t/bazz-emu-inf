@@ -73,8 +73,19 @@ Game Den layout. A different box is a new image, not a flag.
 
 - **Landing:** GitHub (`github.com/th3el33t/bazz-emu-inf`), default branch `main`. Worktree →
   PR → `gh pr merge --merge`. The user-global concurrent-session workflow applies in full.
-- **Local checks before merging:** `just check` / `just lint` / `just format`. CI is the real
-  gate for image builds; a local `just build` needs podman and pulls the Bazzite base.
+  **DoD:** `cmp AGENTS.md CLAUDE.md && just check && just lint` exits 0 in the worktree, and
+  `just lint` prints no shellcheck finding that `main` does not (it exits 0 even when
+  shellcheck fails: `find -exec … ';'` drops the status); use a `just` as new as CI's, which
+  installs the latest (an older `just --fmt` can fail `check`) → PR → `gh pr checks` exits 0 →
+  `gh pr merge --merge` (never squash, never `--admin`). `just format` is a rewriter, not a
+  check: it rewrites every `*.sh` in place (`shfmt --write`); commit what it changes. Merge
+  effect: the push run on `main` rebuilds, signs and republishes the image `:latest` (a merge
+  touching only `README.md` files starts no run). Exceptions: Dependabot PRs (below) come from
+  the bot, not a worktree: run this line in a worktree of the PR branch and land one only with
+  the owner's approving review in GitHub; its PR run skips Login, Push, Sign and Verify, so
+  watch the post-merge push run through them.
+- **Local checks before merging:** the DoD above. CI is the real gate for image builds; a
+  local `just build` needs podman and pulls the Bazzite base.
 - **Dependabot** keeps the GitHub-Actions pins current and opens PRs here routinely. Those are
   ordinary small PRs, not noise — a pinned action that dies on a newer runner has already
   broken the disk-image leg once (2026-09-11).

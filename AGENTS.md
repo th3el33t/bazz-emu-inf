@@ -7,9 +7,10 @@
 
 ## ⛔ The target machine is not running
 
-This repo builds a bootc OS image for **WaterDemon** (`10.69.0.40` per homelab `hosts/README.md`; `192.168.86.40` before the 2026-11-26 LAN renumber), the bare-metal
-RTX 4090 / Ryzen 9 7950X box. **WaterDemon has been dead since 2026-09-08** — it will not POST
-and is out for warranty. Probed 2026-09-14: `192.168.86.40` is *no route to host*.
+This repo builds a bootc OS image for **WaterDemon**, the bare-metal RTX 4090 / Ryzen 9 7950X
+box; its address lives in `~/homelab`, not here (that repo's `hosts/README.md`). **WaterDemon
+has been dead since 2026-09-08** — it will not POST and is out for warranty. Probed
+2026-09-14: *no route to host*.
 
 Consequences that decide how you work here:
 
@@ -31,11 +32,12 @@ Consequences that decide how you work here:
   installed in the first place. **Do not read a green "Build container image" badge as
   evidence the disk workflow works**, and do not treat a red `build-disk` run on a PR as a
   regression that PR caused.
-- **The four CPU services WaterDemon used to host moved to `cpu-svc` (`10.69.0.74`,
-  LXC 123)** — `kokoro-tts` :8092, `fwhisper` :8090, `supertonic-tts` :7788, `hound` :8765 —
-  and its `qwen3-coder-30b-a3b` inference lane on :8085 was **killed, not paused**. Anything
-  elsewhere in the estate still pointing at WaterDemon for speech or inference is broken, not
-  merely idle. Do not "fix" those consumers by pointing them back here.
+- **The four CPU services WaterDemon used to host (`kokoro-tts`, `fwhisper`, `supertonic-tts`,
+  `hound`) live in `~/homelab`, not here**: that repo's `hosts/README.md` says where they run
+  now (the host they first moved to was itself retired on 2026-12-05). WaterDemon's
+  `qwen3-coder-30b-a3b` inference lane on :8085 was **killed, not paused**. Anything elsewhere
+  in the estate still pointing at WaterDemon for speech or inference is broken, not merely
+  idle. Do not "fix" those consumers by pointing them back at WaterDemon.
 
 ⚠️ **Do not silently repurpose this image for another host.** Almost everything in it is
 WaterDemon-shaped: NVIDIA-open, the LG C9 capture workaround, the 4090 VRAM arbitration, the
